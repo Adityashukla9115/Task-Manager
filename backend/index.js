@@ -62,11 +62,12 @@ app.delete("/tasks/:id",async (req,res)=>{
 app.put("/tasks/:id", async (req, res) => {
   try {
     const { id } = req.params;
+    const { title } = req.body;
 
     const updatedTask = await Task.findByIdAndUpdate(
       id,
-      { completed: req.body.completed },
-      { new: true } // return updated document
+      { title },          // ✅ update title
+      { new: true }       // return updated document
     );
 
     if (!updatedTask) {
@@ -78,6 +79,7 @@ app.put("/tasks/:id", async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 });
+
 
 
 app.listen(port, () => {
